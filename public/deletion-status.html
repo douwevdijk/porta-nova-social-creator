@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Deletion Status — Porta Nova Social Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pn-bronze: #907B4F; --pn-red: #8B0000; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fafaf9; color: #1a1a1a; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-lg w-full text-center">
+            <!-- Header -->
+            <p class="text-sm font-medium tracking-widest uppercase mb-4" style="color: var(--pn-bronze);">Porta Nova</p>
+
+            <div id="status-card" class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 mb-6">
+                <!-- With confirmation code -->
+                <div id="with-code" class="hidden">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style="background-color: #f0fdf4;">
+                        <svg class="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold mb-3" style="color: var(--pn-red);">Data Deletion Complete</h1>
+                    <p class="text-gray-600 mb-5">
+                        Your data deletion request has been processed. All data associated with your account has been removed from our systems.
+                    </p>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <p class="text-sm text-gray-500 mb-1">Confirmation Code</p>
+                        <p id="confirmation-code" class="text-lg font-mono font-semibold text-gray-900"></p>
+                    </div>
+                </div>
+
+                <!-- Without confirmation code -->
+                <div id="without-code" class="hidden">
+                    <div class="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style="background-color: #fefce8;">
+                        <svg class="w-8 h-8 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-bold mb-3" style="color: var(--pn-red);">Data Deletion Status</h1>
+                    <p class="text-gray-600 mb-4">
+                        No confirmation code was provided. If you have requested data deletion, please use the link provided in your confirmation email or check your Meta account settings.
+                    </p>
+                    <p class="text-gray-600">
+                        To delete your local data, clear your browser's localStorage for this site or disconnect your Instagram account within the App.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer links -->
+            <div class="text-sm text-gray-400 space-x-4">
+                <a href="/" class="underline hover:text-gray-600">Back to App</a>
+                <a href="/privacy" class="underline hover:text-gray-600">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (id) {
+            document.getElementById('with-code').classList.remove('hidden');
+            document.getElementById('confirmation-code').textContent = id;
+        } else {
+            document.getElementById('without-code').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
